@@ -1,0 +1,21 @@
+services:
+  netcup-ddns:
+    image: ghcr.io/selamanse/netcup-ddns-stack:latest
+    container_name: netcup-ddns
+    restart: unless-stopped
+    environment:
+      NETCUP_CUSTOMER_NUMBER: "123456"
+      NETCUP_API_KEY: "replace-me"
+      NETCUP_API_PASSWORD: "replace-me"
+      NETCUP_DOMAIN_NAME: "example.com"
+      NETCUP_RECORD_HOSTNAME: "home"
+      NETCUP_RECORD_TYPE: "A"
+      NETCUP_RECORD_PRIORITY: "0"
+      NETCUP_RECORD_TTL: ""
+      NETCUP_CREATE_IF_MISSING: "false"
+      CHECK_INTERVAL_SECONDS: "300"
+      REQUEST_TIMEOUT_SECONDS: "15"
+      RUN_ONCE: "false"
+      LOG_LEVEL: "INFO"
+      IPV4_CHECK_URLS: "https://api.ipify.org,https://ipv4.icanhazip.com,https://ifconfig.me/ip"
+      IPV6_CHECK_URLS: "https://api64.ipify.org,https://ipv6.icanhazip.com,https://ifconfig.me/ip"

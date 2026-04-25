@@ -1,0 +1,8 @@
+services:
+  netcup-ddns:
+    build:
+      context: .
+    container_name: netcup-ddns
+    restart: unless-stopped
+    env_file:
+      - .env
